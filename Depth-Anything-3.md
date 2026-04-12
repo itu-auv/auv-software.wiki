@@ -1,5 +1,3 @@
-# Depth Anything 3 Guide
-
 This guide explains how `auv-software` uses `Depth-Anything-3` in two different environments.
 
 - Local development uses `Depth-Anything-3/zmq_server.py` and the ROS client in `auv_vision`.
