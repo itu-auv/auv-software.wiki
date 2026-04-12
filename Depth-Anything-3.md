@@ -6,10 +6,14 @@ This guide explains how `auv-software` uses `Depth-Anything-3` in two different 
 
 ## What `auv-software` Expects
 
-Both DA3 front-ends publish the same outputs:
+Both DA3 front-ends publish the same core outputs:
 
 - `depth_anything/raw_depth`
 - `depth_anything/scaled_camera_info`
+
+Both can also publish an optional colored point cloud:
+
+- `depth_anything/rgb_point_cloud` as `sensor_msgs/PointCloud2`
 
 Both also expect the same camera inputs:
 
@@ -51,6 +55,12 @@ python zmq_server.py --model da3metric-large --device cuda --port 5555
 roslaunch auv_vision depth_anything_zmq.launch
 ```
 
+Enable the optional RGB point cloud only when needed:
+
+```bash
+roslaunch auv_vision depth_anything_zmq.launch publish_rgb_point_cloud:=true
+```
+
 ### 4. Verify the DA3 outputs
 
 ```bash
@@ -84,6 +94,12 @@ Important details:
 
 ```bash
 roslaunch auv_vision depth_anything_trt.launch
+```
+
+Enable the optional RGB point cloud only when needed:
+
+```bash
+roslaunch auv_vision depth_anything_trt.launch publish_rgb_point_cloud:=true
 ```
 
 ## Using DA3 with `object_plane_fitter`
